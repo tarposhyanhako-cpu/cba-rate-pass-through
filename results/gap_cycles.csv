@@ -1,0 +1,22 @@
+episode,kind,start,end,pair,pair_label,policy,loan,deposit,gap
+Tightening 2010-11,tightening,2010-01,2011-03,hh,Households,3.25,-0.04,0.83,-0.87
+Tightening 2010-11,tightening,2010-01,2011-03,nfc,Companies,3.25,-0.79,1.26,-2.05
+Tightening 2010-11,tightening,2010-01,2011-03,all,All banks' new business,3.25,0.05,1.0,-0.95
+Easing 2011-14,easing,2011-09,2014-08,hh,Households,-1.56,-0.67,1.52,-2.19
+Easing 2011-14,easing,2011-09,2014-08,nfc,Companies,-1.56,0.37,0.76,-0.38
+Easing 2011-14,easing,2011-09,2014-08,all,All banks' new business,-1.56,-0.05,1.13,-1.18
+Crisis tightening 2014-15,tightening,2014-12,2015-02,hh,Households,3.75,-0.11,4.45,-4.55
+Crisis tightening 2014-15,tightening,2014-12,2015-02,nfc,Companies,3.75,-0.88,3.21,-4.09
+Crisis tightening 2014-15,tightening,2014-12,2015-02,all,All banks' new business,3.75,-0.52,4.26,-4.78
+Easing 2015-17,easing,2015-08,2017-02,hh,Households,-4.5,-1.18,-5.62,4.44
+Easing 2015-17,easing,2015-08,2017-02,nfc,Companies,-4.5,-1.15,-4.7,3.55
+Easing 2015-17,easing,2015-08,2017-02,all,All banks' new business,-4.5,-1.05,-5.44,4.39
+Easing 2019-20,easing,2019-01,2020-09,hh,Households,-1.75,0.73,-0.46,1.19
+Easing 2019-20,easing,2019-01,2020-09,nfc,Companies,-1.75,0.02,-0.54,0.55
+Easing 2019-20,easing,2019-01,2020-09,all,All banks' new business,-1.75,0.37,-0.52,0.89
+Tightening 2020-22,tightening,2020-12,2022-12,hh,Households,6.46,2.58,0.51,2.07
+Tightening 2020-22,tightening,2020-12,2022-12,nfc,Companies,6.46,1.6,-0.39,1.99
+Tightening 2020-22,tightening,2020-12,2022-12,all,All banks' new business,6.46,2.38,0.17,2.21
+Easing 2023-25,easing,2023-06,2025-12,hh,Households,-4.25,0.81,-0.34,1.15
+Easing 2023-25,easing,2023-06,2025-12,nfc,Companies,-4.25,0.45,-0.61,1.06
+Easing 2023-25,easing,2023-06,2025-12,all,All banks' new business,-4.25,1.03,-0.46,1.48
