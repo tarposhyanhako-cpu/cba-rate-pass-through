@@ -63,6 +63,10 @@ def load():
     df["tbill"] = df.tbill_raw.astype(float).interpolate(limit=2, limit_area="inside")
     df["infl"] = inf.cpi_yoy_idx - 100
     df["core"] = inf.core_yoy_idx - 100
+    # AMD per USD, monthly average (IMF IFS, via World Bank GEM; Aug-Oct 2026 from the IMF ER dataflow)
+    er = pd.read_csv(D / "exchange_rate_amd_usd.csv")
+    er.index = pd.PeriodIndex(er.pop("ym"), freq="M")
+    df["er"] = er.amd_per_usd
     return df, decisions
 
 

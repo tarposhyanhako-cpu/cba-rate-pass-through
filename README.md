@@ -2,6 +2,18 @@
 
 This repository measures how much and how fast Armenian banks change their dram (AMD) deposit and loan rates after the Central Bank of Armenia (CBA) changes its refinancing rate. It uses only official CBA monthly data from January 2010 to October 2026, a period with 67 policy rate changes (27 hikes and 40 cuts).
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tarposhyanhako-cpu/cba-rate-pass-through/blob/main/paper.ipynb)
+
+## Paper
+
+*Interest rate pass-through and the loan–deposit margin: evidence from Armenia, 2010–2026* (working paper, December 2026).
+
+- `PROTOCOL.md` lists the hypotheses, the smallest effect of interest and the decision rules, written before the final estimates.
+- `code/paper.py` produces every estimate in the paper (results in `results/paper/`); `code/paper_figures.py` draws Figures 1 to 4 (`figures/paper_fig*.png`).
+- `paper.ipynb` runs everything in Google Colab: click the badge above, then Runtime → Run all.
+
+The paper's estimates control for the exchange rate and use pre-specified tests, so some numbers differ from the first, exploratory results listed under Main results below.
+
 ![Household loan rates, deposit rates and the gap between them](figures/gap_households.png)
 
 ## Main results
@@ -28,6 +40,7 @@ All data come from the statistics pages of the Central Bank of Armenia (cba.am),
 | `11_Deposit_rates_eng.xlsx` | Rates on new deposits by maturity, AMD and USD |
 | `12_Lending_rates_eng.xlsx` | Rates on new loans by maturity, AMD and USD |
 | `core_inflation_CBA_eng.xlsx` | CPI and core inflation |
+| `exchange_rate_amd_usd.csv` | Dram per US dollar, monthly average: IMF International Financial Statistics via World Bank GEM (series DPANUSSPB) to July 2026, IMF exchange rate dataset for August to October 2026 |
 
 The `data/` folder holds the series used here, as CSV. Bank rates are weighted averages of new business in each month. The policy rate is averaged over the days of each month.
 
@@ -42,7 +55,7 @@ The `data/` folder holds the series used here, as CSV. Bank rates are weighted a
 
 ## Limits
 
-Bank rates are averages over new loans and deposits, so a change in the mix of borrowers or maturities moves them even when banks do not change prices. The CBA and banks react to the same news, such as inflation and pressure on the dram, so the estimates are associations after controls, not clean causal effects. The exchange rate is not controlled for.
+Bank rates are averages over new loans and deposits, so a change in the mix of borrowers or maturities moves them even when banks do not change prices. The CBA and banks react to the same news, such as inflation and pressure on the dram, so the estimates are associations after controls, not clean causal effects. The exploratory results do not control for the exchange rate; the paper's estimates (`results/paper/`) do.
 
 ## How to run
 
@@ -52,6 +65,8 @@ cd code
 python analysis.py   # pass-through, lags, cycles, hikes vs cuts
 python spread.py     # loan-deposit gap test
 python figures.py    # charts in figures/
+python paper.py      # all estimates of the paper, results/paper/
+python paper_figures.py  # Figures 1-4 of the paper
 ```
 
 Results are written to `results/` as CSV.
@@ -60,7 +75,7 @@ Results are written to `results/` as CSV.
 
 ```
 data/      official CBA series (CSV)
-code/      prep.py, analysis.py, spread.py, figures.py
+code/      prep.py, analysis.py, spread.py, figures.py, paper.py, paper_figures.py
 results/   all estimates (CSV)
 figures/   charts
 ```
