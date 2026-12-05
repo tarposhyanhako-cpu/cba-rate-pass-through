@@ -40,7 +40,6 @@ def fig1():
     a.plot(t, m.loan_hh_l, color=BLUE, lw=1.4, label="Household loans, over 1 year")
     a.plot(t, m.dep_hh_s, color=BLUE, lw=1.4, ls=":", label="Household deposits, up to 1 year")
     a.set_ylabel("Interest rate (% a year)")
-    a.set_title("Loan rates rose with the policy rate in 2021–22; deposit rates hardly moved after 2019")
     a.set_ylim(2, 26)
     a.legend(loc="upper left", ncol=2)
     a.text(pd.Timestamp("2014-11-15"), 2.6, "crisis window\n(excluded)", fontsize=7, va="bottom", color=NAVY)
@@ -63,17 +62,16 @@ def fig2():
     pt = pd.read_csv(RES / "passthrough_lp_iv.csv")
     pt = pt[pt.h <= 12]
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True, gridspec_kw=dict(wspace=0.2))
-    for ax, series, title in ((a, [("tbill", GREY, "--", "T-bill yield"), ("dep_hh_s", BLUE, "-", "Household deposits"),
-                                     ("dep_nfc_s", NAVY, ":", "Company deposits")], "Deposits fall back; T-bills near 0.8"),
+    for ax, series, title in ((a, [("tbill", NAVY, "--", "T-bill yield"), ("dep_hh_s", BLUE, "-", "Household deposits"),
+                                     ("dep_nfc_s", GREY, ":", "Company deposits")], "Deposits fall back; T-bills near 0.8"),
                               (b, [("loan_hh_l", BLUE, "-", "Household loans"), ("loan_nfc_l", NAVY, ":", "Company loans"),
                                    ("mort", GREY, "--", "Mortgages")], "Loan rates climb slowly")):
         for y, c, ls, lab in series:
             s = pt[pt.y == y]
-            _band(ax, s.h, s.est, s.lo, s.hi, c, ls, lab)
+            _band(ax, s.h, s.est, s.lo, s.hi, c, ls, lab, band=y in ("dep_hh_s", "loan_hh_l", "tbill"))
         ax.axhline(0, color=GREY, lw=0.6)
         ax.axhline(1, color=GREY, lw=0.6, ls=(0, (1, 2)))
         ax.set_xlabel("Months after the policy change")
-        ax.set_title(title)
         ax.set_xticks([0, 3, 6, 9, 12])
         ax.legend(loc="lower left" if ax is a else "upper left")
     a.set_ylabel("Pass-through (pp per 1 pp\nof policy rate)")
@@ -93,7 +91,6 @@ def fig3():
         ax.axhline(0, color=GREY, lw=0.6)
         ax.set_xlabel("Months after the policy change")
         ax.set_xticks([0, 6, 12, 18, 24])
-        ax.set_title(title)
     a.set_ylabel("Change since the month before\nthe policy move (pp)")
     b.legend(loc="lower left", ncol=2)
     return fig, (a, b)
@@ -115,7 +112,6 @@ def fig4():
     ax.set_yticks(y)
     ax.set_yticklabels([o[1] for o in order])
     ax.set_xlabel("Pass-through after 6 months (pp per 1 pp of policy rate), 90% interval")
-    ax.set_title("Since 2019 T-bills follow the policy rate almost fully; household deposits do not move")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.25), ncol=2)
     ax.margins(y=0.08)
     return fig, ax

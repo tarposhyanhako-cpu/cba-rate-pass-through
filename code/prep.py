@@ -67,6 +67,13 @@ def load():
     er = pd.read_csv(D / "exchange_rate_amd_usd.csv")
     er.index = pd.PeriodIndex(er.pop("ym"), freq="M")
     df["er"] = er.amd_per_usd
+    # US federal funds rate, monthly average (FRED series FEDFUNDS)
+    ff = pd.read_csv(D / "fed_funds_rate.csv")
+    ff.index = pd.PeriodIndex(ff.pop("ym"), freq="M")
+    df["fedfunds"] = ff.fedfunds
+    # all-bank AMD deposit rates by maturity bucket (file 11)
+    df["dep_amd_91_180"] = dep.AMD_91_180d
+    df["dep_amd_181_365"] = dep.AMD_181d_1y
     return df, decisions
 
 
